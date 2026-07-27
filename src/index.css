@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #14121F;
+  --ink-lift: #1D1A2E;
+  --violet: #7C3AED;
+  --violet-glow: #A78BFA;
+  --lime: #CFFF04;
+  --coral: #FF5C7A;
+  --white: #FFFFFF;
+  --white-muted: #B4AFC7;
+  --card-surface: rgba(255, 255, 255, 0.04);
+}
+
+/* Custom Font Fallbacks for Clash Display */
+@layer base {
+  h1, h2, h3, .font-display {
+    font-family: 'Outfit', 'Clash Display', sans-serif;
+  }
+}
+
+/* UI Utilities & Custom Glassmorphic Cards */
+.card-glass {
+  background: var(--card-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(167, 139, 250, 0.18);
+  border-radius: 20px;
+}
+
+.card-glass-lg {
+  background: var(--card-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  border-radius: 28px;
+}
+
+/* Spring Squish Effect for Buttons */
+.btn-squish {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+.btn-squish:active {
+  transform: scaleY(0.92) scaleX(1.05);
+}
+
+/* Card Wiggle Effect */
+.card-wiggle {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.card-wiggle:hover {
+  transform: translateY(-4px) rotate(0.8deg);
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow: 0 12px 30px rgba(124, 58, 237, 0.2);
+}
+
+/* Pulse Dot Label */
+.pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--coral);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+.pulse-dot-lime {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--lime);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.85); }
+}
+
+/* Background Ambient Blur Blobs */
+.glow-blob-violet {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.35) 0%, rgba(20, 18, 31, 0) 70%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.glow-blob-coral {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 92, 122, 0.3) 0%, rgba(20, 18, 31, 0) 70%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.glow-blob-lime {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(207, 255, 4, 0.2) 0%, rgba(20, 18, 31, 0) 70%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+/* Hide scrollbars for clean horizontal scroll chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
